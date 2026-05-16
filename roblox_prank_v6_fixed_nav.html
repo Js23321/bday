@@ -1,0 +1,335 @@
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@520&family=Poppins:wght@400;600;700;900&display=swap");
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Kumbh Sans",sans-serif;}
+body{background-color:#f2f4f5;color:#393b3d;}
+img{width:100%;}
+
+nav{width:100%;display:flex;align-items:center;justify-content:space-between;background-color:#dee1e3;border:solid #c7cbce;border-width:0 0 1px;padding:0 40px;}
+.logo{width:30px;display:flex;align-items:center;}
+.logo span{font-weight:900;margin-right:18px;font-size:25px;}
+nav ul{list-style:none;display:flex;}
+nav ul li{margin-left:30px;padding:14px 0;font-size:15px;cursor:pointer;}
+
+.middle{width:70%;margin:10px auto 24px;height:135px;background-image:linear-gradient(0deg,rgba(39,39,46,0.5),rgba(39,39,46,0.5)),url(https://raw.githack.com/robux111/1/main/images/bp.jpg);background-position:bottom;background-size:100%;color:#fff;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;}
+.middle h2{margin-bottom:10px;font-size:35px;}
+.middle p{font-size:17px;}
+
+.box_con{margin:0 auto;background-color:#fff;min-height:163px;width:70%;font-size:20px;padding:20px;border:solid #c7cbce;border-width:1px;}
+
+input{padding:11px 15px;border:none;background:#f2f4f5;border-radius:9px;outline:none;font-size:17px;width:260px;}
+button{background:#393b3d;outline:none;border:none;color:#fff;padding:8px 10px;border-radius:5px;font-weight:900;letter-spacing:1px;font-size:19px;cursor:pointer;margin-top:30px;}
+h3{font-size:32px;margin-bottom:21px;}
+
+.page{display:none;}
+.page.active{display:block;}
+
+.opt-btn{background:#393b3d;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Kumbh Sans",sans-serif;letter-spacing:0.5px;margin-top:20px;}
+.opt-btn.back{background:#888;font-size:14px;padding:7px 14px;font-weight:600;margin-top:0;}
+.option-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+
+.container-rbx{display:flex;flex-direction:column;background-color:#ffffffbc;border-radius:8px;}
+.row{display:flex;align-items:center;height:70px;justify-content:space-around;}
+.row:not(:last-child){border-bottom:1px solid #bdbebe;}
+.price{font-size:20px;font-weight:700;}
+.robux_total{display:flex;align-items:center;}
+.details{border:1px solid #b8b8b8;border-radius:8px;padding:5px 8px;width:180px;display:flex;justify-content:center;cursor:pointer;transition:0.3s;}
+.details:hover{background-color:rgb(226,226,226);}
+.pic{width:30px;margin-right:10px;pointer-events:none;margin-top:2px;}
+.rbx-span{font-size:20px;font-weight:800;color:rgba(0,0,0,0.6);}
+
+.folding{margin:20px auto;width:100px;height:100px;position:relative;transform:rotateZ(45deg);}
+.square{position:absolute;top:36%;right:35%;width:30px;height:30px;background-color:#fff;transform:rotateZ(87deg);}
+.folding .sk-cube{float:left;width:50%;height:50%;position:relative;transform:scale(1.1);}
+.folding .sk-cube:before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background-color:#333;animation:sk-foldCubeAngle 2.4s infinite linear both;transform-origin:100% 100%;}
+.folding .sk-cube2{transform:scale(1.1) rotateZ(90deg);}
+.folding .sk-cube3{transform:scale(1.1) rotateZ(180deg);}
+.folding .sk-cube4{transform:scale(1.1) rotateZ(270deg);}
+.folding .sk-cube2:before{animation-delay:0.3s;}
+.folding .sk-cube3:before{animation-delay:0.6s;}
+.folding .sk-cube4:before{animation-delay:0.9s;}
+@keyframes sk-foldCubeAngle{0%,10%{transform:perspective(140px) rotateX(-180deg);opacity:0;}25%,75%{transform:perspective(140px) rotateX(0deg);opacity:1;}90%,100%{transform:perspective(140px) rotateY(180deg);opacity:0;}}
+
+.case-grid{display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+.case-card{display:flex;align-items:center;gap:16px;border:1px solid #c7cbce;border-radius:10px;padding:12px 16px;cursor:pointer;background:#fff;transition:background 0.2s;}
+.case-card:hover{background:#f2f4f5;}
+.case-img{width:70px;height:70px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#dee1e3;}
+.case-name{font-size:18px;font-weight:700;}
+.case-sub{font-size:13px;color:#888;margin-top:3px;}
+
+.qty-row{display:flex;align-items:center;height:65px;justify-content:space-around;border-bottom:1px solid #bdbebe;}
+.qty-row:last-child{border-bottom:none;}
+.qty-label{font-size:18px;font-weight:700;}
+.qty-btn{border:1px solid #b8b8b8;border-radius:8px;padding:6px 18px;font-size:17px;font-weight:800;color:rgba(0,0,0,0.6);cursor:pointer;background:#fff;transition:0.2s;font-family:"Kumbh Sans",sans-serif;margin-top:0;}
+.qty-btn:hover{background:#f2f4f5;}
+
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:999;align-items:center;justify-content:center;}
+.overlay.show{display:flex;}
+.popup{background:#fff;border-radius:12px;padding:28px 24px;max-width:320px;width:90%;text-align:center;color:#393b3d;animation:popIn 0.3s ease;}
+@keyframes popIn{0%{transform:scale(0.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.popup-icon{font-size:40px;margin-bottom:10px;}
+.popup-title{font-size:17px;font-weight:700;margin-bottom:8px;}
+.popup-body{font-size:13px;color:#606162;margin-bottom:16px;line-height:1.6;}
+.popup-bar{height:5px;background:#e0e0e0;border-radius:3px;overflow:hidden;margin-bottom:12px;}
+.popup-bar-fill{height:100%;background:#393b3d;width:100%;border-radius:3px;transition:width 10s linear;}
+.popup-count{font-size:12px;color:#606162;}
+.popup-wait{margin-top:12px;background:#f2f4f5;border:1px solid #ddd;border-radius:5px;padding:6px 16px;font-size:13px;color:#606162;cursor:default;font-family:"Kumbh Sans",sans-serif;}
+
+.success-box{text-align:center;padding:20px 0;}
+.s-icon{font-size:54px;animation:popIn 0.5s ease;}
+.s-title{font-size:24px;font-weight:900;color:#22a722;margin:12px 0 6px;}
+.s-sub{font-size:15px;color:#606162;margin-bottom:20px;}
+.delivered{display:inline-block;border:2px solid #22a722;border-radius:10px;padding:14px 28px;margin-bottom:14px;background:#f6fff6;}
+.d-label{font-size:11px;color:#22a722;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.d-amt{font-size:26px;font-weight:900;color:#393b3d;}
+.d-time{font-size:12px;color:#606162;margin-top:4px;}
+.s-bday{font-size:18px;font-weight:700;color:#393b3d;margin-top:12px;}
+.s-bday2{font-size:13px;color:#888;margin-top:6px;}
+
+.confetti-p{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;animation:cfall 2.5s ease-in forwards;}
+@keyframes cfall{0%{opacity:1;transform:translateY(-10px) rotate(0deg)}100%{opacity:0;transform:translateY(110vh) rotate(720deg)}}
+
+.para{font-size:10px;font-weight:500;color:#606162;text-align:center;width:70%;margin:50px auto;}
+
+@media(max-width:1042px){.middle,.box_con,.para{width:90%;}}
+@media(max-width:750px){.middle,.box_con{width:100%;}.para{width:100%;}.middle h2{font-size:30px;}.middle p{font-size:13px;}}
+@media(max-width:442px){nav{padding:0 20px;}}
+@media(max-width:400px){nav{padding:0 5px;}}
+@media(max-width:373px){.logo span{display:none;}nav{padding:0;}}
+</style>
+
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <div class="popup-icon" id="pIcon">🛡️</div>
+    <div class="popup-title" id="pTitle">Security Check</div>
+    <div class="popup-body" id="pBody">Please wait while we verify your session.</div>
+    <div class="popup-bar"><div class="popup-bar-fill" id="pBar"></div></div>
+    <div class="popup-count">Completing in <b><span id="pCount">10</span>s</b>...</div>
+    <br><button class="popup-wait" style="margin-top:0;" disabled>Please wait...</button>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">
+    <span>&#9776;</span>
+    <img src="https://raw.githack.com/robux111/1/main/images/download.png" alt="Roblox" style="width:90px;"/>
+  </div>
+  <ul>
+    <li>Discover</li>
+    <li>Marketplace</li>
+    <li>Robux</li>
+  </ul>
+</nav>
+
+<div class="middle">
+  <h2>Get Robux</h2>
+  <p>Robux allows you to purchase upgrades for your avatar or buy special abilities in experiences.</p>
+</div>
+
+<div class="box_con">
+
+  <!-- USERNAME -->
+  <div class="page active" id="pageUsername">
+    <h3>Roblox username</h3>
+    <br>
+    <input type="text" id="usernameInput" placeholder="Enter username">
+    <br>
+    <button onclick="submitUsername()">Next</button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="page" id="pageLoading">
+    <div class="folding">
+      <div class="sk-cube1 sk-cube"></div>
+      <div class="sk-cube2 sk-cube"></div>
+      <div class="sk-cube4 sk-cube"></div>
+      <div class="sk-cube3 sk-cube"></div>
+      <div class="square"></div>
+    </div>
+    <p id="loadingText" style="text-align:center;margin-top:30px;font-size:17px;">Searching...</p>
+  </div>
+
+  <!-- CHOOSE TYPE -->
+  <div class="page" id="pageChooseType">
+    <h3>Choose reward type</h3>
+    <p style="font-size:15px;color:#606162;">Select what you'd like to receive for free.</p>
+    <div class="option-row">
+      <button class="opt-btn" onclick="goTo('pageRobux')">💰 Robux</button>
+      <button class="opt-btn" style="background:#c0392b;" onclick="goTo('pageSkinCases')">🎮 Skin Cases</button>
+    </div>
+  </div>
+
+  <!-- ROBUX -->
+  <div class="page" id="pageRobux">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <button class="opt-btn back" onclick="goTo('pageChooseType')">← Back</button>
+      <h3 style="margin:0;">Select Robux</h3>
+    </div>
+    <div class="container-rbx">
+      <div class="row"><div class="price">$0.00</div><div class="details" onclick="pickReward('100 Robux')"><div class="robux_total"><div class="pic"><img src="https://raw.githack.com/robux111/1/main/images/robux-removebg-preview.png"/></div><span class="rbx-span">100</span></div></div></div>
+      <div class="row"><div class="price">$0.00</div><div class="details" onclick="pickReward('200 Robux')"><div class="robux_total"><div class="pic"><img src="https://raw.githack.com/robux111/1/main/images/robux-removebg-preview.png"/></div><span class="rbx-span">200</span></div></div></div>
+      <div class="row"><div class="price">$0.00</div><div class="details" onclick="pickReward('300 Robux')"><div class="robux_total"><div class="pic"><img src="https://raw.githack.com/robux111/1/main/images/robux-removebg-preview.png"/></div><span class="rbx-span">300</span></div></div></div>
+      <div class="row"><div class="price">$0.00</div><div class="details" onclick="pickReward('400 Robux')"><div class="robux_total"><div class="pic"><img src="https://raw.githack.com/robux111/1/main/images/robux-removebg-preview.png"/></div><span class="rbx-span">400</span></div></div></div>
+      <div class="row"><div class="price">$0.00</div><div class="details" onclick="pickReward('500 Robux')"><div class="robux_total"><div class="pic"><img src="https://raw.githack.com/robux111/1/main/images/robux-removebg-preview.png"/></div><span class="rbx-span">500</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- SKIN CASES -->
+  <div class="page" id="pageSkinCases">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <button class="opt-btn back" onclick="goTo('pageChooseType')">← Back</button>
+      <h3 style="margin:0;">Skin Cases</h3>
+    </div>
+    <p style="font-size:14px;color:#606162;margin-bottom:12px;">Choose a skin case type to claim.</p>
+    <div class="case-grid">
+      <div class="case-card" onclick="openCase('Skin Case 1')">
+        <img class="case-img" src="images/case1.png" onerror="this.src='https://placehold.co/70x70/dee1e3/393b3d?text=Case+1'" alt="Skin Case 1"/>
+        <div style="flex:1;">
+          <div class="case-name">Skin Case 1</div>
+          <div class="case-sub">Roblox Rivals · Free</div>
+        </div>
+        <span style="font-size:22px;color:#aaa;font-weight:400;">›</span>
+      </div>
+      <div class="case-card" onclick="openCase('Skin Case 2')">
+        <img class="case-img" src="images/case2.png" onerror="this.src='https://placehold.co/70x70/dee1e3/393b3d?text=Case+2'" alt="Skin Case 2"/>
+        <div style="flex:1;">
+          <div class="case-name">Skin Case 2</div>
+          <div class="case-sub">Roblox Rivals · Free</div>
+        </div>
+        <span style="font-size:22px;color:#aaa;font-weight:400;">›</span>
+      </div>
+      <div class="case-card" onclick="openCase('Skin Case 3')">
+        <img class="case-img" src="images/case3.png" onerror="this.src='https://placehold.co/70x70/dee1e3/393b3d?text=Case+3'" alt="Skin Case 3"/>
+        <div style="flex:1;">
+          <div class="case-name">Skin Case 3</div>
+          <div class="case-sub">Roblox Rivals · Free</div>
+        </div>
+        <span style="font-size:22px;color:#aaa;font-weight:400;">›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUANTITY -->
+  <div class="page" id="pageQty">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <button class="opt-btn back" onclick="goTo('pageSkinCases')">← Back</button>
+      <h3 style="margin:0;" id="qtyTitle">Skin Case 1</h3>
+    </div>
+    <p style="font-size:14px;color:#606162;margin-bottom:12px;">How many cases would you like?</p>
+    <div class="container-rbx">
+      <div class="qty-row"><div class="qty-label">1 Case</div><button class="qty-btn" onclick="pickReward(currentCase + ' × 1')">Select</button></div>
+      <div class="qty-row"><div class="qty-label">2 Cases</div><button class="qty-btn" onclick="pickReward(currentCase + ' × 2')">Select</button></div>
+      <div class="qty-row"><div class="qty-label">3 Cases</div><button class="qty-btn" onclick="pickReward(currentCase + ' × 3')">Select</button></div>
+    </div>
+  </div>
+
+  <!-- VERIFY -->
+  <div class="page" id="pageVerify">
+    <h3>Last step</h3>
+    <p style="font-size:15px;">Please verify that you are not a robot, click the button and complete one task.</p>
+    <button style="background:rgb(2,177,2);" onclick="startVerify()">Complete</button>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="page" id="pageSuccess">
+    <div class="success-box">
+      <div class="s-icon">🎉</div>
+      <div class="s-title">Successfully Delivered!</div>
+      <div class="s-sub">Sent to <b id="finalUser"></b></div>
+      <div class="delivered">
+        <div class="d-label">Delivered</div>
+        <div class="d-amt" id="finalAmt"></div>
+        <div class="d-time" id="finalTime"></div>
+      </div>
+      <div class="s-bday">🎂 Happy Birthday! 🎂</div>
+      <div class="s-bday2">This was a prank — but your real gift is on the way! 🎁</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="para">When you buy Robux you receive only a limited, non-refundable, non-transferable, revocable license to use Robux, which has no value in real currency. By selecting the Premium subscription package, (1) you agree that you are over 18 and that you authorize us to charge your account every month until you cancel the subscription, and (2) you represent that you understand and agree to the Terms of Use, which includes an agreement to arbitrate any dispute between you and Roblox, and Privacy Policy. You can cancel at any time by clicking "Cancel subscription" on the billing tab of the setting page. If you cancel, you will still be charged for the current billing period.</div>
+
+<script>
+let chosenUser='';
+let chosenReward='';
+let currentCase='';
+
+const popups=[
+  {icon:'🛡️',title:'Security Check',body:'Please wait while we verify your session and confirm your account details are secure.'},
+  {icon:'🌐',title:'Server Connection',body:'Connecting to distribution servers in your region to process your request safely.'},
+  {icon:'🎮',title:'Player Verification',body:'Confirming your player status to ensure the reward is sent to the correct account.'},
+];
+
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showLoading(text,duration,then){
+  document.getElementById('loadingText').innerHTML=text;
+  goTo('pageLoading');
+  setTimeout(()=>goTo(then),duration);
+}
+
+function submitUsername(){
+  const val=document.getElementById('usernameInput').value.trim();
+  if(val.length<=2){alert('Please enter your username');return;}
+  chosenUser=val;
+  showLoading(`Searching for <b>${val}</b> ...`,4500,'pageChooseType');
+}
+
+function openCase(name){
+  currentCase=name;
+  document.getElementById('qtyTitle').textContent=name;
+  goTo('pageQty');
+}
+
+function pickReward(reward){
+  chosenReward=reward;
+  showLoading(`Sending <b>${reward}</b> to <b>${chosenUser}</b>...`,2500,'pageVerify');
+}
+
+function startVerify(){
+  window.open('https://example.com', '_blank');
+  const p=popups[Math.floor(Math.random()*popups.length)];
+  document.getElementById('pIcon').textContent=p.icon;
+  document.getElementById('pTitle').textContent=p.title;
+  document.getElementById('pBody').textContent=p.body;
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('pCount').textContent='10';
+  setTimeout(()=>{document.getElementById('pBar').style.width='0%';},50);
+  let s=10;
+  const t=setInterval(()=>{
+    s--;
+    const el=document.getElementById('pCount');
+    if(el)el.textContent=s;
+    if(s<=0){clearInterval(t);finishUp();}
+  },1000);
+}
+
+function finishUp(){
+  document.getElementById('overlay').classList.remove('show');
+  showLoading(`Delivering <b>${chosenReward}</b>...`,2000,'pageSuccess');
+  setTimeout(()=>{
+    document.getElementById('finalUser').textContent=chosenUser;
+    document.getElementById('finalAmt').textContent=chosenReward;
+    document.getElementById('finalTime').textContent=new Date().toLocaleTimeString()+' · Transaction complete';
+    spawnConfetti();
+  },2200);
+}
+
+function spawnConfetti(){
+  const colors=['#393b3d','#22a722','#f2b900','#e53e3e','#63b3ed'];
+  for(let i=0;i<28;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');
+      c.className='confetti-p';
+      c.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*0.5}s;animation-duration:${2+Math.random()*1.5}s;`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),3500);
+    },i*70);
+  }
+  setTimeout(spawnConfetti,4000);
+}
+</script>
